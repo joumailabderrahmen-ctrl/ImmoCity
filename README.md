@@ -21,16 +21,16 @@ ImmoCity is a PHP and MySQL real-estate listing platform for the Moroccan market
 
 1. Clone this repository into a local project directory.
 2. Configure an Apache virtual host whose document root points to the project directory. The application uses root-relative URLs, so it should be served from the web site's root rather than a nested URL path unless those paths are adjusted.
-3. Create a MySQL database named `Immocity`.
-4. Obtain or create a **sanitized** database schema separately and import it into `Immocity`. This repository does not include a database dump or seed data.
-5. Update the connection settings in `config/database.php` for your local database. Do not use a privileged or passwordless database account on a production server.
-6. Open the virtual host URL in a browser.
+3. Import `database/schema.sql` using phpMyAdmin or the MySQL command-line client. It creates the `immocity` database and its tables, constraints, and triggers; it contains no user records or seed data.
+4. Update the connection settings in `config/database.php` for your local database. Do not use a privileged or passwordless database account on a production server.
+5. Open the virtual host URL in a browser.
 
 ## Project structure
 
 - `api/` — JSON endpoints.
 - `assets/` — stylesheets, JavaScript, and images.
 - `config/` — database connection.
+- `database/schema.sql` — sanitized database structure only.
 - `includes/` — shared layout and helper functions.
 - `pages/` — authentication, listings, dashboards, and other application pages.
 
